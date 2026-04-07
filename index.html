@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDS Pitch Deck Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* MODUS Brand Colors */
+  --black: #000000;
+  --dark-grey: #5e5f5e;
+  --grey: #a7a5a5;
+  --light-grey: #d6d5d5;
+  --off-white: #f5f5f4;
+  --white: #ffffff;
+  --red: #c0392b;
+  --green: #27ae60;
+  /* Semantic mappings */
+  --text-dark: #000000;
+  --text-mid: #5e5f5e;
+  --text-light: #a7a5a5;
+  --border: #d6d5d5;
+  --accent: #000000;
+  --accent-light: #5e5f5e;
+  --surface: #ffffff;
+  --surface-alt: #f5f5f4;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  --radius: 6px;
+  --radius-lg: 10px;
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--off-white);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== LAYOUT ===== */
+.app-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+}
+
+.app-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mds-logo {
+  height: 40px;
+  width: auto;
+}
+
+.app-header h1 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.app-header .subtitle {
+  font-size: 11px;
+  color: var(--grey);
+  font-weight: 300;
+  margin-top: 1px;
+  letter-spacing: 0.5px;
+}
+
+/* Header buttons (dark background context) */
+.header-btn-outline {
+  background: transparent;
+  color: var(--grey);
+  border: 1.5px solid var(--dark-grey);
+}
+
+.header-btn-outline:hover {
+  color: var(--white);
+  border-color: var(--grey);
+  background: rgba(255,255,255,0.05);
+}
+
+.header-btn-fill {
+  background: var(--dark-grey);
+  color: var(--white);
+  border: none;
+}
+
+.header-btn-fill:hover {
+  background: var(--grey);
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.app-container {
+  display: flex;
+  min-height: calc(100vh - 68px);
+}
+
+/* ===== SIDEBAR NAV ===== */
+.sidebar {
+  width: 280px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: sticky;
+  top: 62px;
+  height: calc(100vh - 62px);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar-section {
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-light);
+  font-weight: 600;
+  padding: 8px 16px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 14px;
+  color: var(--text-mid);
+  position: relative;
+}
+
+.nav-item:hover {
+  background: var(--cream);
+  color: var(--text-dark);
+}
+
+.nav-item.active {
+  background: var(--black);
+  color: var(--white);
+}
+
+.nav-item.active .nav-number {
+  background: var(--white);
+  color: var(--black);
+}
+
+.nav-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--light-grey);
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.nav-item.completed .nav-number {
+  background: var(--green);
+  color: var(--white);
+}
+
+.nav-item.completed .nav-number::after {
+  content: '\2713';
+  font-size: 12px;
+}
+
+.nav-item.completed .nav-number span { display: none; }
+
+.nav-status {
+  margin-left: auto;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.nav-item.completed .nav-status { color: var(--green); }
+
+.progress-bar-container {
+  padding: 16px;
+  margin: 0 16px 16px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--light-grey);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--black);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  padding: 32px 48px;
+  max-width: 900px;
+}
+
+/* ===== FORM SECTIONS ===== */
+.form-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.form-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.section-header p {
+  font-size: 15px;
+  color: var(--text-mid);
+  max-width: 600px;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.field-group {
+  margin-bottom: 24px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field-row.three-col {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+label .required {
+  color: var(--red);
+  margin-left: 2px;
+}
+
+label .optional {
+  color: var(--text-light);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-light);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* ===== CHECKBOX & RADIO ===== */
+.checkbox-group, .radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.checkbox-item, .radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 13px;
+}
+
+.checkbox-item:hover, .radio-item:hover {
+  border-color: var(--dark-grey);
+  background: var(--surface-alt);
+}
+
+.checkbox-item.selected, .radio-item.selected {
+  border-color: var(--black);
+  background: rgba(0,0,0,0.04);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.checkbox-item input, .radio-item input {
+  display: none;
+}
+
+/* ===== FILE UPLOAD ===== */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--white);
+}
+
+.upload-zone:hover {
+  border-color: var(--dark-grey);
+  background: var(--surface-alt);
+}
+
+.upload-zone.dragover {
+  border-color: var(--black);
+  background: rgba(0,0,0,0.03);
+}
+
+.upload-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+
+.upload-text {
+  font-size: 14px;
+  color: var(--text-mid);
+}
+
+.upload-text strong {
+  color: var(--black);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.upload-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.uploaded-files {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.uploaded-file .remove-file {
+  cursor: pointer;
+  color: var(--red);
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+/* ===== REPEATER (add multiple items) ===== */
+.repeater-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.repeater-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  position: relative;
+}
+
+.repeater-item .remove-item {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream);
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.repeater-item .remove-item:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+.add-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all var(--transition);
+}
+
+.add-item-btn:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--dark-grey);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--black);
+  background: var(--surface-alt);
+}
+
+.btn-navy {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-navy:hover {
+  background: var(--dark-grey);
+  box-shadow: var(--shadow);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+.section-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+}
+
+/* ===== CARD ===== */
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.info-card h4 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--black);
+  font-weight: 600;
+}
+
+.info-card p {
+  font-size: 13px;
+  color: var(--text-mid);
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.toggle-group {
+  display: flex;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 4px;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 6px;
+}
+
+.toggle-option {
+  padding: 8px 20px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--text-mid);
+}
+
+.toggle-option.active {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ===== REVIEW PANEL (Layer 3 Preview) ===== */
+.review-panel {
+  display: none;
+}
+
+.review-panel.active {
+  display: block;
+}
+
+.slide-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.slide-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.slide-number {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dark-grey);
+}
+
+.slide-card .field-group {
+  margin-bottom: 16px;
+}
+
+.slide-card label {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.slide-card textarea {
+  font-size: 13px;
+  min-height: 60px;
+}
+
+.slide-card input[type="text"] {
+  font-size: 13px;
+}
+
+/* ===== GENERATION STATUS ===== */
+.generation-status {
+  display: none;
+  text-align: center;
+  padding: 60px 40px;
+}
+
+.generation-status.active {
+  display: block;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--light-grey);
+  border-top-color: var(--black);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.generation-status h3 {
+  font-size: 20px;
+  color: var(--black);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.generation-status p {
+  color: var(--text-mid);
+  font-size: 14px;
+}
+
+/* ===== SAVE INDICATOR ===== */
+.save-indicator {
+  font-size: 12px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.save-indicator.visible {
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main-content { padding: 24px 20px; }
+  .field-row { grid-template-columns: 1fr; }
+  .field-row.three-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <div class="app-header-brand">
+    <!-- MDS Logo: faithful recreation of MODUS Development Services wordmark -->
+    <svg class="mds-logo" viewBox="0 0 260 70" xmlns="http://www.w3.org/2000/svg">
+      <!-- M letterform -->
+      <path d="M0,52 L0,8 L6,8 L6,8 L26,40 L46,8 L52,8 L52,52 L45,52 L45,20 L27,48 L25,48 L7,20 L7,52 Z" fill="white"/>
+      <!-- D letterform -->
+      <path d="M62,52 L62,8 L82,8 C96,8 105,18 105,30 C105,42 96,52 82,52 Z M69,15 L69,45 L81,45 C92,45 98,38 98,30 C98,22 92,15 81,15 Z" fill="white"/>
+      <!-- S letterform -->
+      <path d="M130,53 C121,53 114,50 110,45 L115,40 C118,44 123,47 130,47 C138,47 142,43 142,39 C142,34 138,32 129,29 C118,26 113,22 113,14 C113,7 119,1 130,1 C138,1 143,4 147,8 L142,13 C139,10 135,7 130,7 C123,7 120,11 120,15 C120,20 124,22 132,25 C143,28 149,32 149,40 C149,48 142,53 130,53 Z" fill="white"/>
+      <!-- Divider line -->
+      <line x1="0" y1="58" x2="149" y2="58" stroke="#5e5f5e" stroke-width="0.8"/>
+      <!-- MODUS DEVELOPMENT SERVICES text -->
+      <text x="0" y="68" font-family="'Poppins', sans-serif" font-size="7.5" font-weight="400" fill="#a7a5a5" letter-spacing="3">MODUS DEVELOPMENT SERVICES</text>
+    </svg>
+    <div style="width:1px;height:36px;background:var(--dark-grey);margin:0 4px;"></div>
+    <div>
+      <h1>Pitch Deck Generator</h1>
+      <div class="subtitle">Internal Sales Tool</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="save-indicator" id="saveIndicator">Saved</span>
+    <button class="btn btn-sm header-btn-outline" onclick="clearForm()">Clear</button>
+    <button class="btn btn-sm header-btn-fill" onclick="exportJSON()">Export JSON</button>
+  </div>
+</header>
+
+<div class="app-container">
+
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar">
+    <div class="progress-bar-container">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-label">Intake Sections</div>
+    <div class="sidebar-section" id="navItems">
+      <!-- Generated by JS -->
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ==================== SECTION 1: PROJECT OVERVIEW ==================== -->
+    <div class="form-section active" data-section="1">
+      <div class="section-header">
+        <h2>Project Overview</h2>
+        <p>Basic information about the development project. This data drives the title slide, vision statement, and project-specific content throughout the deck.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Project Name <span class="required">*</span></label>
+        <input type="text" data-field="projectName" placeholder="e.g., Rh&ocirc;ne, The Preserve, 1220 Ford Street">
+        <div class="field-hint">The official name of the development, or working name if not yet finalized</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Developer / Builder Name <span class="required">*</span></label>
+          <input type="text" data-field="developerName" placeholder="e.g., Ash Creek Homes, Nichols Partnership">
+        </div>
+        <div class="field-group">
+          <label>Developer Contact Name <span class="optional">(optional)</span></label>
+          <input type="text" data-field="developerContact" placeholder="Primary contact at the developer">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Project Address <span class="required">*</span></label>
+        <input type="text" data-field="projectAddress" placeholder="Full street address">
+      </div>
+
+      <div class="field-row three-col">
+        <div class="field-group">
+          <label>City <span class="required">*</span></label>
+          <input type="text" data-field="projectCity" placeholder="City">
+        </div>
+        <div class="field-group">
+          <label>State <span class="required">*</span></label>
+          <select data-field="projectState">
+            <option value="">Select state</option>
+            <option value="TX">Texas</option>
+            <option value="CO">Colorado</option>
+            <option value="AZ">Arizona</option>
+            <option value="CA">California</option>
+            <option value="FL">Florida</option>
+            <option value="GA">Georgia</option>
+            <option value="NC">North Carolina</option>
+            <option value="TN">Tennessee</option>
+            <option value="UT">Utah</option>
+            <option value="WA">Washington</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>ZIP Code</label>
+          <input type="text" data-field="projectZip" placeholder="ZIP">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Submarket / Neighborhood <span class="required">*</span></label>
+          <input type="text" data-field="submarket" placeholder="e.g., East Austin, Golden, South Congress">
+          <div class="field-hint">The specific neighborhood or submarket identity</div>
+        </div>
+        <div class="field-group">
+          <label>Project Type <span class="required">*</span></label>
+          <select data-field="projectType">
+            <option value="">Select type</option>
+            <option value="condo">Condominiums</option>
+            <option value="townhome">Townhomes</option>
+            <option value="sfr">Single Family Residential</option>
+            <option value="mixed-use">Mixed-Use (Residential + Retail)</option>
+            <option value="multi-family">Multi-Family (Duplex, Triplex, etc.)</option>
+            <option value="master-planned">Master-Planned Community</option>
+            <option value="adaptive-reuse">Adaptive Reuse</option>
+            <option value="affordable">Affordable Housing</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row three-col">
+        <div class="field-group">
+          <label>Total Units <span class="required">*</span></label>
+          <input type="number" data-field="totalUnits" placeholder="e.g., 174">
+        </div>
+        <div class="field-group">
+          <label>Price Range <span class="required">*</span></label>
+          <input type="text" data-field="priceRange" placeholder="e.g., $300s-$750s">
+        </div>
+        <div class="field-group">
+          <label>Expected Delivery <span class="optional">(optional)</span></label>
+          <input type="text" data-field="deliveryDate" placeholder="e.g., Q3 2027">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Project Vision / Elevator Pitch <span class="optional">(optional)</span></label>
+        <textarea data-field="projectVision" placeholder="A brief description of the project's vision, positioning, and what makes it unique. If left blank, the AI will craft one based on the project details you provide." rows="3"></textarea>
+        <div class="field-hint">2-3 sentences. Used for the vision/opening slide and overall deck tone.</div>
+      </div>
+
+      <div class="section-actions">
+        <div></div>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 2: DEVELOPER & BRANDING ==================== -->
+    <div class="form-section" data-section="2">
+      <div class="section-header">
+        <h2>Developer Branding & Collateral</h2>
+        <p>Help the AI understand the developer's brand identity. Provide whatever you have access to and the AI will extract colors, tone, and aesthetic direction.</p>
+      </div>
+
+      <div class="info-card">
+        <h4>How branding works in the generator</h4>
+        <p>MDS pitch decks are co-branded to match the developer or project aesthetic. Upload or paste any collateral you have (website URL, logos, brand guides, screenshots) and the AI will analyze the brand identity. For projects without existing branding, the AI will generate brand concepts based on project location, buyer demographic, and market context.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Does this project have existing branding?</label>
+        <div class="toggle-group" data-field="hasExistingBrand">
+          <div class="toggle-option active" data-value="no" onclick="toggleBrand(this)">Not Yet</div>
+          <div class="toggle-option" data-value="partial" onclick="toggleBrand(this)">Partial / In Progress</div>
+          <div class="toggle-option" data-value="yes" onclick="toggleBrand(this)">Yes, Fully Branded</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Developer Website URL <span class="optional">(optional)</span></label>
+        <input type="url" data-field="developerWebsite" placeholder="https://www.developer-site.com">
+        <div class="field-hint">The AI will analyze colors, typography, and tone from the developer's web presence</div>
+      </div>
+
+      <div class="field-group">
+        <label>Project Website URL <span class="optional">(if different from developer site)</span></label>
+        <input type="url" data-field="projectWebsite" placeholder="https://www.project-name.com">
+      </div>
+
+      <div class="field-group">
+        <label>Brand Collateral Upload <span class="optional">(optional)</span></label>
+        <div class="upload-zone" id="brandUploadZone" onclick="document.getElementById('brandFileInput').click()">
+          <div class="upload-icon">&#128196;</div>
+          <div class="upload-text">Drag files here or <strong>browse</strong></div>
+          <div class="upload-hint">Logos, brand guides, color palettes, screenshots, renderings. PNG, JPG, PDF accepted.</div>
+          <input type="file" id="brandFileInput" multiple accept="image/*,.pdf" style="display:none" onchange="handleFileUpload(event, 'brandFiles')">
+        </div>
+        <div class="uploaded-files" id="brandFiles"></div>
+      </div>
+
+      <div class="field-group">
+        <label>Brand Notes / Aesthetic Direction <span class="optional">(optional)</span></label>
+        <textarea data-field="brandNotes" placeholder="Describe the developer's aesthetic, brand personality, or any direction you want the deck to follow. E.g., 'Modern minimalist, earth tones, similar to Restoration Hardware aesthetic' or 'Luxury mountain contemporary, lots of natural materials and warm tones.'" rows="4"></textarea>
+        <div class="field-hint">The more context you provide, the better the AI can match the brand.</div>
+      </div>
+
+      <div id="unbrandedOptions">
+        <div class="divider"></div>
+        <div class="info-card">
+          <h4>AI-Generated Branding Concepts</h4>
+          <p>Since this project doesn't have full branding yet, the AI will generate naming and design concepts influenced by location, target buyer demographic, submarket character, product type, architectural style, and current design trends. You'll be able to review and select from multiple options.</p>
+        </div>
+
+        <div class="field-group">
+          <label>Architectural Style <span class="optional">(if known)</span></label>
+          <input type="text" data-field="archStyle" placeholder="e.g., Modern farmhouse, Mid-century, Contemporary, Industrial loft">
+        </div>
+
+        <div class="field-group">
+          <label>Neighborhood Character Keywords <span class="optional">(optional)</span></label>
+          <input type="text" data-field="neighborhoodCharacter" placeholder="e.g., Historic, arts district, walkable urban, suburban family, foothills">
+          <div class="field-hint">Words that capture the feel of the area. Influences naming and design direction.</div>
+        </div>
+
+        <div class="field-group">
+          <label>Aesthetic Preferences <span class="optional">(optional)</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="luxury"> Luxury / High-End</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="modern"> Modern / Clean</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="warm"> Warm / Organic</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="industrial"> Industrial / Urban</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="classic"> Classic / Timeless</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="playful"> Playful / Bold</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="nature"> Nature-Inspired</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="minimalist"> Minimalist</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 3: MARKET & LOCATION ==================== -->
+    <div class="form-section" data-section="3">
+      <div class="section-header">
+        <h2>Market & Location Context</h2>
+        <p>Information about the local market, competition, and what makes this location compelling. Drives the Market Opportunity slides and competitive positioning.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Key Location Selling Points <span class="required">*</span></label>
+        <textarea data-field="locationSelling" placeholder="What makes this location attractive? Proximity to downtown, walkability, school districts, transit, amenities, employers, lifestyle attractions, etc." rows="4"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Competitive Landscape <span class="optional">(optional)</span></label>
+        <textarea data-field="competitiveLandscape" placeholder="What are the competing developments or resale alternatives in this submarket? How does this project differentiate?" rows="3"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Median Home Price (Area) <span class="optional">(optional)</span></label>
+          <input type="text" data-field="medianPrice" placeholder="e.g., $485,000">
+        </div>
+        <div class="field-group">
+          <label>Average Rent (Area) <span class="optional">(optional)</span></label>
+          <input type="text" data-field="averageRent" placeholder="e.g., $2,100/mo">
+          <div class="field-hint">Used for rent-vs-buy positioning</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Market Trends / Data Points <span class="optional">(optional)</span></label>
+        <textarea data-field="marketTrends" placeholder="Any relevant market data, trends, or statistics. E.g., 'East Austin median up 12% YoY', 'Limited new condo inventory under $500K', '15-minute commute to downtown.'" rows="3"></textarea>
+        <div class="field-hint">Include any stats or data points you want highlighted in the deck.</div>
+      </div>
+
+      <div class="field-group">
+        <label>Notable Nearby Amenities <span class="optional">(optional)</span></label>
+        <textarea data-field="nearbyAmenities" placeholder="Parks, restaurants, shopping, transit stops, employers, schools, entertainment venues, etc." rows="2"></textarea>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 4: PRODUCT DETAILS ==================== -->
+    <div class="form-section" data-section="4">
+      <div class="section-header">
+        <h2>Product Details</h2>
+        <p>Unit mix, features, and specifications that differentiate this development. Drives product-specific content and value proposition slides.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Unit Mix Summary <span class="required">*</span></label>
+        <textarea data-field="unitMix" placeholder="Describe the unit types, sizes, and price points. E.g., 'Studios (450 SF, from $280K), 1BR (650-750 SF, $320-380K), 2BR (900-1100 SF, $420-520K), 3BR penthouses (1400 SF, from $650K)'" rows="3"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Key Features & Finishes <span class="optional">(optional)</span></label>
+        <textarea data-field="keyFeatures" placeholder="Notable finishes, appliances, smart home features, outdoor spaces, community amenities. E.g., 'Quartz countertops, European cabinetry, 10-ft ceilings, rooftop deck with downtown views, EV charging.'" rows="3"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Community Amenities <span class="optional">(optional)</span></label>
+        <textarea data-field="communityAmenities" placeholder="Pool, fitness center, coworking space, dog park, rooftop lounge, concierge, etc." rows="2"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>HOA / Monthly Fees <span class="optional">(optional)</span></label>
+          <input type="text" data-field="hoaFees" placeholder="e.g., $250-$400/mo">
+        </div>
+        <div class="field-group">
+          <label>Parking <span class="optional">(optional)</span></label>
+          <input type="text" data-field="parking" placeholder="e.g., 1 assigned space per unit, garage">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Key Differentiators <span class="optional">(optional)</span></label>
+        <textarea data-field="differentiators" placeholder="What makes this product unique vs. competition? Price point advantage, design quality, location within the building, views, etc." rows="2"></textarea>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 5: TARGET BUYER ==================== -->
+    <div class="form-section" data-section="5">
+      <div class="section-header">
+        <h2>Target Buyer Profiles</h2>
+        <p>Who is the ideal buyer for this project? Drives the "We Know the Buyer" and buyer experience slides.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Primary Buyer Profiles <span class="required">*</span></label>
+        <div class="checkbox-group">
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="first-time"> First-Time Buyers</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="move-up"> Move-Up Buyers</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="downsizer"> Downsizers / Empty Nesters</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="investor"> Investors / 1031 Exchange</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="young-professional"> Young Professionals</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="remote-worker"> Remote Workers / Relocators</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="second-home"> Second-Home Buyers</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="renter-convert"> Renter-to-Owner Converts</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="family"> Families</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="luxury"> Luxury / High-Net-Worth</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Buyer Profile Details <span class="optional">(optional)</span></label>
+        <textarea data-field="buyerDetails" placeholder="Any additional detail about the target buyer. Income range, lifestyle preferences, where they're coming from, what motivates them. E.g., 'Tech professionals earning $120-180K, currently renting in downtown, want ownership but priced out of single-family.'" rows="4"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Anticipated Buyer Objections <span class="optional">(optional)</span></label>
+        <textarea data-field="buyerObjections" placeholder="What concerns might buyers have? E.g., 'Construction timeline uncertainty, HOA costs, new-build premium vs. resale, neighborhood safety perception.'" rows="3"></textarea>
+        <div class="field-hint">Understanding objections helps the AI craft stronger value propositions.</div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 6: SALES STRATEGY ==================== -->
+    <div class="form-section" data-section="6">
+      <div class="section-header">
+        <h2>Sales Strategy & Timeline</h2>
+        <p>How MDS plans to sell this project. Drives the Execution Roadmap and Sales Process slides.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Sales Launch Target <span class="optional">(optional)</span></label>
+          <input type="text" data-field="salesLaunch" placeholder="e.g., March 2027, Q2 2027">
+        </div>
+        <div class="field-group">
+          <label>Pre-Sale Strategy <span class="optional">(optional)</span></label>
+          <select data-field="preSaleStrategy">
+            <option value="">Select approach</option>
+            <option value="aggressive">Aggressive Pre-Sale (reservations before construction)</option>
+            <option value="soft">Soft Launch (interest list, VIP previews)</option>
+            <option value="at-launch">Sales at Construction Start</option>
+            <option value="post-construction">Post-Construction Sales</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Special Sales Considerations <span class="optional">(optional)</span></label>
+        <textarea data-field="salesConsiderations" placeholder="Phased release? Investor allocation cap? Lender requirements for pre-sale percentage? On-site sales office plans? Broker co-op strategy?" rows="3"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Financing / Lender Partners <span class="optional">(optional)</span></label>
+        <textarea data-field="financingPartners" placeholder="Any preferred lender relationships, special financing programs, or Capital Works Mortgage integration plans." rows="2"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Absorption Target <span class="optional">(optional)</span></label>
+        <input type="text" data-field="absorptionTarget" placeholder="e.g., 8-10 units/month, 75% pre-sold before delivery">
+        <div class="field-hint">The developer's expected sales pace or pre-sale target.</div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 7: MARKETING APPROACH ==================== -->
+    <div class="form-section" data-section="7">
+      <div class="section-header">
+        <h2>Marketing Approach</h2>
+        <p>Marketing channels, tactics, and package recommendations. Drives the Marketing Strategy and Marketing Packages slides.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Recommended Marketing Package</label>
+        <div class="radio-group">
+          <label class="radio-item" onclick="toggleRadio(this, 'marketingPackage')"><input type="radio" name="marketingPackage" value="base"> Base ($4K)</label>
+          <label class="radio-item" onclick="toggleRadio(this, 'marketingPackage')"><input type="radio" name="marketingPackage" value="bronze"> Bronze ($10K)</label>
+          <label class="radio-item" onclick="toggleRadio(this, 'marketingPackage')"><input type="radio" name="marketingPackage" value="silver"> Silver ($16K)</label>
+          <label class="radio-item" onclick="toggleRadio(this, 'marketingPackage')"><input type="radio" name="marketingPackage" value="gold"> Gold ($22K)</label>
+          <label class="radio-item" onclick="toggleRadio(this, 'marketingPackage')"><input type="radio" name="marketingPackage" value="custom"> Custom / TBD</label>
+        </div>
+        <div class="field-hint">Select the package you plan to recommend. This determines which marketing deliverables appear in the deck.</div>
+      </div>
+
+      <div class="field-group">
+        <label>Key Marketing Channels <span class="optional">(optional)</span></label>
+        <div class="checkbox-group">
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="digital-ads"> Paid Digital (Google, Meta)</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="social"> Social Media / Content</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="email"> Email Campaigns</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="direct-mail"> Direct Mail / Flyering</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="broker-outreach"> Broker Outreach</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="events"> Events / Open Houses</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="signage"> Signage / On-Site</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="pr"> PR / Press</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="seo"> SEO / Website</label>
+          <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" value="partnerships"> Local Business Partnerships</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Marketing Notes <span class="optional">(optional)</span></label>
+        <textarea data-field="marketingNotes" placeholder="Any specific marketing ideas, constraints, or priorities. E.g., 'Developer wants heavy emphasis on social media. No direct mail. Budget for launch event is $15K.'" rows="3"></textarea>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 8: DEVELOPER PARTNERS ==================== -->
+    <div class="form-section" data-section="8">
+      <div class="section-header">
+        <h2>Developer & Project Partners</h2>
+        <p>Key partners involved in the project. Adds credibility and context to the Development Vision slides.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Architect <span class="optional">(optional)</span></label>
+        <input type="text" data-field="architect" placeholder="Firm name">
+      </div>
+
+      <div class="field-group">
+        <label>General Contractor <span class="optional">(optional)</span></label>
+        <input type="text" data-field="generalContractor" placeholder="Firm name">
+      </div>
+
+      <div class="field-group">
+        <label>Interior Designer <span class="optional">(optional)</span></label>
+        <input type="text" data-field="interiorDesigner" placeholder="Firm name">
+      </div>
+
+      <div class="field-group">
+        <label>Other Key Partners <span class="optional">(optional)</span></label>
+        <textarea data-field="otherPartners" placeholder="Landscape architect, civil engineer, marketing agency, or any other notable project partners." rows="2"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Developer Track Record <span class="optional">(optional)</span></label>
+        <textarea data-field="developerTrackRecord" placeholder="Notable past projects, years in business, total units delivered, awards, or other credibility indicators." rows="3"></textarea>
+        <div class="field-hint">Helps the AI craft the Development Vision slide and build developer credibility.</div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 9: MDS TEAM ==================== -->
+    <div class="form-section" data-section="9">
+      <div class="section-header">
+        <h2>MDS Team Assignment</h2>
+        <p>Which MDS team members will be featured in this deck and assigned to the project.</p>
+      </div>
+
+      <div class="info-card">
+        <h4>Standard Leadership Team</h4>
+        <p>The full MDS leadership (Ben Gearhart, Chuck Moore, Skyler Moore, Lawrence Pritchett, Madison Morris, Phillip Chang) appears on the Leadership slide by default. Select the project-assigned team members below.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Project Lead <span class="required">*</span></label>
+        <select data-field="projectLead">
+          <option value="">Select project lead</option>
+          <option value="lawrence">Lawrence Pritchett</option>
+          <option value="madison">Madison Morris</option>
+          <option value="phillip">Phillip Chang</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>On-Site Sales Team <span class="optional">(optional)</span></label>
+        <textarea data-field="salesTeam" placeholder="Names and roles of on-site sales agents if already identified." rows="2"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Any Team Notes <span class="optional">(optional)</span></label>
+        <textarea data-field="teamNotes" placeholder="Special team considerations, co-listing arrangements, or team structure notes." rows="2"></textarea>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 10: ECOSYSTEM INTEGRATION ==================== -->
+    <div class="form-section" data-section="10">
+      <div class="section-header">
+        <h2>MODUS Ecosystem Integration</h2>
+        <p>Which parts of the MODUS ecosystem should be emphasized in this pitch? These drive the Integration & Advantage slides.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Ecosystem Services to Highlight</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item selected" onclick="toggleCheck(this)"><input type="checkbox" value="capital-works" checked> Capital Works Mortgage</label>
+          <label class="checkbox-item selected" onclick="toggleCheck(this)"><input type="checkbox" value="exact-title" checked> Exact Title</label>
+          <label class="checkbox-item selected" onclick="toggleCheck(this)"><input type="checkbox" value="modus-collective" checked> MODUS Collective ($200M+ LP/GP)</label>
+          <label class="checkbox-item selected" onclick="toggleCheck(this)"><input type="checkbox" value="referral-program" checked> MDS Referral Program</label>
+        </div>
+        <div class="field-hint">All four are included by default. Deselect any that shouldn't be featured for this particular pitch.</div>
+      </div>
+
+      <div class="field-group">
+        <label>Ecosystem Emphasis Notes <span class="optional">(optional)</span></label>
+        <textarea data-field="ecosystemNotes" placeholder="Any special emphasis? E.g., 'Developer is interested in Capital Works co-lending. Emphasize revenue sharing on title services.'" rows="3"></textarea>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-primary" onclick="nextSection()">Continue</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 11: REVIEW & GENERATE ==================== -->
+    <div class="form-section" data-section="11">
+      <div class="section-header">
+        <h2>Review & Generate</h2>
+        <p>Review your inputs, add any final notes, and generate the pitch deck content.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Additional Notes for the AI <span class="optional">(optional)</span></label>
+        <textarea data-field="additionalNotes" placeholder="Anything else the AI should know when generating this deck? Special requests, slides to emphasize, content to avoid, developer personality or preferences, meeting context, etc." rows="4"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Deck Tone Override <span class="optional">(optional)</span></label>
+        <div class="toggle-group" data-field="toneOverride">
+          <div class="toggle-option active" data-value="standard" onclick="toggleTone(this)">Standard MDS</div>
+          <div class="toggle-option" data-value="aggressive" onclick="toggleTone(this)">More Aggressive</div>
+          <div class="toggle-option" data-value="conservative" onclick="toggleTone(this)">More Conservative</div>
+        </div>
+        <div class="field-hint">Standard MDS voice is confident, developer-benefit-first, and data-backed. Adjust if the audience warrants it.</div>
+      </div>
+
+      <div id="reviewSummary" class="info-card" style="margin-top: 24px;">
+        <h4>Input Summary</h4>
+        <div id="summaryContent">
+          <p>Complete the form sections above to see a summary of your inputs.</p>
+        </div>
+      </div>
+
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="prevSection()">Back</button>
+        <button class="btn btn-navy btn-lg" onclick="generateDeck()" id="generateBtn">Generate Pitch Deck</button>
+      </div>
+    </div>
+
+    <!-- ==================== GENERATION STATUS ==================== -->
+    <div class="generation-status" id="generationStatus">
+      <div class="spinner"></div>
+      <h3>Generating Your Pitch Deck</h3>
+      <p id="generationMessage">Analyzing project details and crafting slide content in MDS voice...</p>
+    </div>
+
+    <!-- ==================== REVIEW/EDIT PANEL ==================== -->
+    <div class="review-panel" id="reviewPanel">
+      <div class="section-header">
+        <h2>Review & Edit Slide Content</h2>
+        <p>Review the AI-generated content for each slide. Edit any text directly, then download the final PPTX.</p>
+      </div>
+      <div id="slideCards">
+        <!-- Generated dynamically -->
+      </div>
+      <div class="section-actions">
+        <button class="btn btn-secondary" onclick="backToForm()">Back to Form</button>
+        <div style="display:flex;gap:12px;">
+          <button class="btn btn-secondary" onclick="regenerateDeck()">Regenerate All</button>
+          <button class="btn btn-navy btn-lg" onclick="downloadPPTX()">Download PPTX</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ===== APP STATE =====
+const SECTIONS = [
+  { id: 1, name: 'Project Overview', required: ['projectName', 'developerName', 'projectAddress', 'projectCity', 'projectState', 'submarket', 'projectType', 'totalUnits', 'priceRange'] },
+  { id: 2, name: 'Branding & Collateral', required: [] },
+  { id: 3, name: 'Market & Location', required: ['locationSelling'] },
+  { id: 4, name: 'Product Details', required: ['unitMix'] },
+  { id: 5, name: 'Target Buyer', required: [] },
+  { id: 6, name: 'Sales Strategy', required: [] },
+  { id: 7, name: 'Marketing Approach', required: [] },
+  { id: 8, name: 'Developer Partners', required: [] },
+  { id: 9, name: 'MDS Team', required: ['projectLead'] },
+  { id: 10, name: 'Ecosystem', required: [] },
+  { id: 11, name: 'Review & Generate', required: [] }
+];
+
+let currentSection = 1;
+let formData = {};
+let uploadedFiles = { brandFiles: [] };
+
+// ===== INIT =====
+function init() {
+  renderNav();
+  loadFromStorage();
+  updateProgress();
+  attachAutoSave();
+  showSection(currentSection);
+}
+
+// ===== NAVIGATION =====
+function renderNav() {
+  const container = document.getElementById('navItems');
+  container.innerHTML = SECTIONS.map(s => `
+    <div class="nav-item ${s.id === currentSection ? 'active' : ''}" data-nav="${s.id}" onclick="goToSection(${s.id})">
+      <div class="nav-number"><span>${s.id}</span></div>
+      <span>${s.name}</span>
+    </div>
+  `).join('');
+}
+
+function showSection(num) {
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`.form-section[data-section="${num}"]`);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navTarget = document.querySelector(`.nav-item[data-nav="${num}"]`);
+  if (navTarget) navTarget.classList.add('active');
+
+  currentSection = num;
+
+  // Generate summary on section 11
+  if (num === 11) generateSummary();
+
+  // Scroll to top
+  document.querySelector('.main-content').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+function goToSection(num) {
+  showSection(num);
+}
+
+function nextSection() {
+  if (currentSection < SECTIONS.length) {
+    saveCurrentSection();
+    showSection(currentSection + 1);
+  }
+}
+
+function prevSection() {
+  if (currentSection > 1) {
+    saveCurrentSection();
+    showSection(currentSection - 1);
+  }
+}
+
+// ===== DATA COLLECTION =====
+function collectFormData() {
+  const data = {};
+
+  // Text inputs, selects, textareas
+  document.querySelectorAll('[data-field]').forEach(el => {
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+      data[el.dataset.field] = el.value;
+    }
+  });
+
+  // Toggle groups
+  document.querySelectorAll('.toggle-group').forEach(group => {
+    const field = group.dataset.field;
+    const active = group.querySelector('.toggle-option.active');
+    if (field && active) data[field] = active.dataset.value;
+  });
+
+  // Checkbox groups
+  document.querySelectorAll('.checkbox-group').forEach(group => {
+    const parent = group.closest('.field-group');
+    const label = parent?.querySelector('label');
+    if (!label) return;
+    const key = label.textContent.trim().replace(/[^a-zA-Z]/g, '').substring(0, 30);
+    const checked = [];
+    group.querySelectorAll('.checkbox-item.selected input').forEach(cb => {
+      checked.push(cb.value);
+    });
+    data['checkbox_' + key] = checked;
+  });
+
+  // Radio groups
+  document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+    data['radio_' + radio.name] = radio.value;
+  });
+
+  // File references
+  data.uploadedFiles = uploadedFiles;
+
+  return data;
+}
+
+function saveCurrentSection() {
+  formData = collectFormData();
+  saveToStorage();
+}
+
+// ===== LOCAL STORAGE =====
+function saveToStorage() {
+  try {
+    const data = collectFormData();
+    localStorage.setItem('mds_pitchdeck_data', JSON.stringify(data));
+    localStorage.setItem('mds_pitchdeck_section', currentSection.toString());
+    showSaveIndicator();
+  } catch (e) {
+    console.warn('Could not save to localStorage', e);
+  }
+}
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem('mds_pitchdeck_data');
+    const savedSection = localStorage.getItem('mds_pitchdeck_section');
+
+    if (saved) {
+      const data = JSON.parse(saved);
+      // Restore text fields
+      Object.keys(data).forEach(key => {
+        const el = document.querySelector(`[data-field="${key}"]`);
+        if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) {
+          el.value = data[key] || '';
+        }
+      });
+
+      // Restore toggles
+      if (data.hasExistingBrand) {
+        const group = document.querySelector('[data-field="hasExistingBrand"]');
+        if (group) {
+          group.querySelectorAll('.toggle-option').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.value === data.hasExistingBrand);
+          });
+          updateBrandVisibility(data.hasExistingBrand);
+        }
+      }
+
+      if (data.toneOverride) {
+        const group = document.querySelector('[data-field="toneOverride"]');
+        if (group) {
+          group.querySelectorAll('.toggle-option').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.value === data.toneOverride);
+          });
+        }
+      }
+
+      // Restore checkboxes
+      Object.keys(data).forEach(key => {
+        if (key.startsWith('checkbox_') && Array.isArray(data[key])) {
+          data[key].forEach(val => {
+            const cb = document.querySelector(`.checkbox-item input[value="${val}"]`);
+            if (cb) {
+              cb.checked = true;
+              cb.closest('.checkbox-item').classList.add('selected');
+            }
+          });
+        }
+      });
+
+      // Restore radios
+      Object.keys(data).forEach(key => {
+        if (key.startsWith('radio_')) {
+          const name = key.replace('radio_', '');
+          const radio = document.querySelector(`input[name="${name}"][value="${data[key]}"]`);
+          if (radio) {
+            radio.checked = true;
+            radio.closest('.radio-item')?.classList.add('selected');
+          }
+        }
+      });
+
+      formData = data;
+    }
+
+    if (savedSection) {
+      currentSection = parseInt(savedSection) || 1;
+      showSection(currentSection);
+    }
+  } catch (e) {
+    console.warn('Could not load from localStorage', e);
+  }
+}
+
+function showSaveIndicator() {
+  const indicator = document.getElementById('saveIndicator');
+  indicator.classList.add('visible');
+  setTimeout(() => indicator.classList.remove('visible'), 2000);
+}
+
+function attachAutoSave() {
+  // Auto-save on any input change
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    el.addEventListener('change', () => saveToStorage());
+    el.addEventListener('input', debounce(() => saveToStorage(), 1000));
+  });
+}
+
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+// ===== PROGRESS TRACKING =====
+function updateProgress() {
+  const data = collectFormData();
+  let filled = 0;
+  let total = 0;
+
+  SECTIONS.forEach(section => {
+    section.required.forEach(field => {
+      total++;
+      if (data[field] && data[field].toString().trim()) filled++;
+    });
+  });
+
+  const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+  document.getElementById('progressPercent').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  // Update nav completion states
+  SECTIONS.forEach(section => {
+    const navItem = document.querySelector(`.nav-item[data-nav="${section.id}"]`);
+    if (!navItem) return;
+    const allFilled = section.required.every(f => data[f] && data[f].toString().trim());
+    if (section.required.length > 0 && allFilled) {
+      navItem.classList.add('completed');
+    } else {
+      navItem.classList.remove('completed');
+    }
+  });
+}
+
+// ===== UI INTERACTIONS =====
+function toggleCheck(el) {
+  const input = el.querySelector('input[type="checkbox"]');
+  if (input) {
+    input.checked = !input.checked;
+    el.classList.toggle('selected', input.checked);
+    saveToStorage();
+    updateProgress();
+  }
+}
+
+function toggleRadio(el, groupName) {
+  document.querySelectorAll(`[name="${groupName}"]`).forEach(r => {
+    r.closest('.radio-item')?.classList.remove('selected');
+  });
+  const input = el.querySelector('input[type="radio"]');
+  if (input) {
+    input.checked = true;
+    el.classList.add('selected');
+    saveToStorage();
+  }
+}
+
+function toggleBrand(el) {
+  const group = el.closest('.toggle-group');
+  group.querySelectorAll('.toggle-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  updateBrandVisibility(el.dataset.value);
+  saveToStorage();
+}
+
+function updateBrandVisibility(value) {
+  const unbrandedOpts = document.getElementById('unbrandedOptions');
+  if (value === 'yes') {
+    unbrandedOpts.style.display = 'none';
+  } else {
+    unbrandedOpts.style.display = 'block';
+  }
+}
+
+function toggleTone(el) {
+  const group = el.closest('.toggle-group');
+  group.querySelectorAll('.toggle-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  saveToStorage();
+}
+
+// ===== FILE UPLOAD =====
+function handleFileUpload(event, targetId) {
+  const files = event.target.files;
+  if (!files.length) return;
+
+  const container = document.getElementById(targetId);
+  for (let f of files) {
+    const fileObj = { name: f.name, size: f.size, type: f.type };
+    uploadedFiles[targetId] = uploadedFiles[targetId] || [];
+    uploadedFiles[targetId].push(fileObj);
+
+    // Convert to base64 for storage
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      fileObj.data = e.target.result;
+      saveToStorage();
+    };
+    reader.readAsDataURL(f);
+
+    const tag = document.createElement('div');
+    tag.className = 'uploaded-file';
+    tag.innerHTML = `${f.name} <span class="remove-file" onclick="removeFile(this, '${targetId}', '${f.name}')">&times;</span>`;
+    container.appendChild(tag);
+  }
+}
+
+function removeFile(el, targetId, fileName) {
+  uploadedFiles[targetId] = (uploadedFiles[targetId] || []).filter(f => f.name !== fileName);
+  el.parentElement.remove();
+  saveToStorage();
+}
+
+// Setup drag-and-drop
+document.addEventListener('DOMContentLoaded', () => {
+  const zones = document.querySelectorAll('.upload-zone');
+  zones.forEach(zone => {
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      const input = zone.querySelector('input[type="file"]');
+      if (input) {
+        input.files = e.dataTransfer.files;
+        input.dispatchEvent(new Event('change'));
+      }
+    });
+  });
+});
+
+// ===== FORM MANAGEMENT =====
+function clearForm() {
+  if (!confirm('Clear all form data? This cannot be undone.')) return;
+  localStorage.removeItem('mds_pitchdeck_data');
+  localStorage.removeItem('mds_pitchdeck_section');
+  location.reload();
+}
+
+function exportJSON() {
+  const data = collectFormData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const projectName = data.projectName || 'mds-project';
+  a.download = projectName.toLowerCase().replace(/\s+/g, '-') + '-intake.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ===== SUMMARY GENERATION =====
+function generateSummary() {
+  const data = collectFormData();
+  const container = document.getElementById('summaryContent');
+
+  const items = [
+    { label: 'Project', value: `${data.projectName || '[not set]'} by ${data.developerName || '[not set]'}` },
+    { label: 'Location', value: `${data.projectAddress || ''}, ${data.projectCity || ''} ${data.projectState || ''}`.trim() || '[not set]' },
+    { label: 'Type', value: data.projectType || '[not set]' },
+    { label: 'Units', value: data.totalUnits || '[not set]' },
+    { label: 'Price Range', value: data.priceRange || '[not set]' },
+    { label: 'Submarket', value: data.submarket || '[not set]' },
+    { label: 'Branding', value: data.hasExistingBrand === 'yes' ? 'Fully Branded' : data.hasExistingBrand === 'partial' ? 'Partial (AI will supplement)' : 'AI-Generated' },
+    { label: 'Marketing Package', value: data.radio_marketingPackage ? data.radio_marketingPackage.charAt(0).toUpperCase() + data.radio_marketingPackage.slice(1) : '[not selected]' },
+    { label: 'Project Lead', value: data.projectLead || '[not set]' },
+  ];
+
+  const missingRequired = [];
+  SECTIONS.forEach(section => {
+    section.required.forEach(field => {
+      if (!data[field] || !data[field].toString().trim()) {
+        missingRequired.push({ section: section.name, field });
+      }
+    });
+  });
+
+  let html = '<div style="display:grid;grid-template-columns:140px 1fr;gap:6px 16px;font-size:13px;margin-bottom:16px;">';
+  items.forEach(item => {
+    const missing = item.value.includes('[not set]') || item.value.includes('[not selected]');
+    html += `<div style="color:var(--text-light);font-weight:600;">${item.label}</div>`;
+    html += `<div style="${missing ? 'color:var(--red);' : ''}">${item.value}</div>`;
+  });
+  html += '</div>';
+
+  if (missingRequired.length > 0) {
+    html += `<div style="background:rgba(192,57,43,0.06);padding:12px;border-radius:8px;border:1px solid rgba(192,57,43,0.15);font-size:13px;">`;
+    html += `<strong style="color:var(--red);">Missing required fields (${missingRequired.length}):</strong><br>`;
+    missingRequired.forEach(m => {
+      html += `<span style="color:var(--text-mid);cursor:pointer;text-decoration:underline;" onclick="goToSection(${SECTIONS.find(s=>s.name===m.section).id})">${m.section}: ${m.field}</span><br>`;
+    });
+    html += '</div>';
+  } else {
+    html += '<div style="background:rgba(39,174,96,0.06);padding:12px;border-radius:8px;border:1px solid rgba(39,174,96,0.15);font-size:13px;color:var(--green);font-weight:600;">All required fields complete. Ready to generate.</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+// ===== CONFIGURATION =====
+// UPDATE THIS URL after deploying your Cloudflare Worker
+const WORKER_URL = 'https://mds-pitchdeck-proxy.lawrence-768.workers.dev';
+
+// Store generated slide data globally
+let generatedSlides = null;
+
+// ===== GENERATION (Layer 2 - API integration) =====
+async function generateDeck() {
+  const data = collectFormData();
+
+  // Validate required fields
+  const missing = [];
+  SECTIONS.forEach(section => {
+    section.required.forEach(field => {
+      if (!data[field] || !data[field].toString().trim()) {
+        missing.push({ section: section.name, field, sectionId: section.id });
+      }
+    });
+  });
+
+  if (missing.length > 0) {
+    alert(`Please complete all required fields before generating.\n\nMissing: ${missing.map(m => m.section + ': ' + m.field).join(', ')}`);
+    goToSection(missing[0].sectionId);
+    return;
+  }
+
+  // Show generation status
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('reviewPanel').classList.remove('active');
+  document.getElementById('generationStatus').classList.add('active');
+
+  const statusMessages = [
+    'Analyzing project details and crafting slide content in MDS voice...',
+    'Building market opportunity narrative...',
+    'Generating execution roadmap and sales strategy...',
+    'Crafting buyer experience journey...',
+    'Assembling marketing strategy and package recommendations...',
+    'Finalizing all 25 slides...'
+  ];
+
+  let msgIdx = 0;
+  const msgInterval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % statusMessages.length;
+    document.getElementById('generationMessage').textContent = statusMessages[msgIdx];
+  }, 3000);
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ formData: data })
+    });
+
+    clearInterval(msgInterval);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ error: 'Network error' }));
+      throw new Error(errorData.error || `Server error: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    if (result.slides && Array.isArray(result.slides)) {
+      generatedSlides = result.slides;
+      document.getElementById('generationStatus').classList.remove('active');
+      showReviewPanel(data, result.slides);
+    } else if (result.rawText) {
+      // AI returned text that couldn't be parsed as JSON
+      console.warn('AI response was not valid JSON, using fallback:', result.parseError);
+      document.getElementById('generationStatus').classList.remove('active');
+      showReviewPanel(data, buildFallbackSlides(data, result.rawText));
+    } else {
+      throw new Error('Unexpected response format from server');
+    }
+
+  } catch (error) {
+    clearInterval(msgInterval);
+    console.error('Generation error:', error);
+
+    // Check if it's a connection error (Worker not deployed yet)
+    if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+      document.getElementById('generationMessage').textContent =
+        'Cloudflare Worker not connected. Using offline mode with placeholder content...';
+      setTimeout(() => {
+        document.getElementById('generationStatus').classList.remove('active');
+        showReviewPanel(data, buildFallbackSlides(data));
+      }, 1500);
+    } else {
+      document.getElementById('generationStatus').classList.remove('active');
+      alert(`Generation failed: ${error.message}\n\nFalling back to placeholder content.`);
+      showReviewPanel(data, buildFallbackSlides(data));
+    }
+  }
+}
+
+// ===== FALLBACK SLIDES (offline mode / API failure) =====
+function buildFallbackSlides(data, rawText) {
+  const pn = data.projectName || '[PROJECT NAME]';
+  const sm = data.submarket || '[SUBMARKET]';
+  const ct = data.projectCity || '[CITY]';
+  const st = data.projectState || '';
+  const dev = data.developerName || '[DEVELOPER]';
+  const pkg = data.radio_marketingPackage || 'TBD';
+
+  return [
+    { slideNumber: 1, slideTitle: 'Title Slide', slideType: 'title', fields: {
+      heading: pn, subtitle: `A New Standard in ${sm} Living`, body: 'Your Vision, Our Expertise', notes: `Co-branded presentation for ${dev}` }},
+    { slideNumber: 2, slideTitle: 'Table of Contents', slideType: 'section-nav', fields: {
+      heading: 'Today\'s Agenda', body: 'Market Opportunity\nThe MODUS Advantage\nExecution Plan\nMarketing & Design\nNext Steps' }},
+    { slideNumber: 3, slideTitle: 'Vision Statement', slideType: 'content', fields: {
+      heading: `${pn}: ${ct}'s Next Chapter`, body: data.projectVision || `[Craft a compelling vision narrative for ${pn}. Describe how this ${data.projectType || 'development'} will transform ${sm} and deliver value to buyers and the developer alike.]`, notes: 'Set the tone for the entire presentation.' }},
+    { slideNumber: 4, slideTitle: 'Market Opportunity', slideType: 'section-nav', fields: {
+      heading: 'Market Opportunity', body: 'Market Opportunity (highlighted)\nThe MODUS Advantage\nExecution Plan\nMarketing & Design\nNext Steps' }},
+    { slideNumber: 5, slideTitle: 'Market Overview', slideType: 'content', fields: {
+      heading: `Why ${sm}. Why Now.`, body: data.locationSelling || `[Generate market analysis for ${sm}, ${ct} ${st}. Include median prices, inventory trends, demand drivers, and why this is the right time for ${pn}.]`, bullets: data.marketTrends ? data.marketTrends.split('\n') : undefined }},
+    { slideNumber: 6, slideTitle: 'Location & Lifestyle', slideType: 'content', fields: {
+      heading: `The ${sm} Advantage`, body: data.nearbyAmenities ? `${sm} offers unmatched access to ${data.nearbyAmenities}` : `[Highlight the lifestyle, walkability, transit access, dining, entertainment, and community character that makes ${sm} compelling for buyers.]` }},
+    { slideNumber: 7, slideTitle: 'The MODUS Advantage', slideType: 'section-nav', fields: {
+      heading: 'The MODUS Advantage', body: 'Market Opportunity\nThe MODUS Advantage (highlighted)\nExecution Plan\nMarketing & Design\nNext Steps' }},
+    { slideNumber: 8, slideTitle: 'Why Developers Trust Us', slideType: 'content', fields: {
+      heading: 'Why Developers Trust Us', subtitle: 'The Four Pillars of MDS', bullets: ['Marketing & Sales Strategy: Integrated campaigns that drive qualified traffic and convert interest into contracts.', 'New Development Expertise: Deep experience across condos, townhomes, SFR, and mixed-use projects in Austin and Denver.', 'Buyer Experience: A 7-stage journey from awareness through post-close care, designed to build confidence and reduce fallout.', 'Local Prowess: Hyperlocal market knowledge, community relationships, and on-the-ground presence that national firms cannot match.'] }},
+    { slideNumber: 9, slideTitle: 'New Development Sales Portfolio', slideType: 'data', fields: {
+      heading: 'New Development Sales Portfolio', subtitle: 'Proven Success Across Markets', body: 'AUSTIN: 12+ active projects, 600+ units across East Austin, South Austin, and Central Texas. Product types include condos, townhomes, SFR, and multi-family.\n\nDENVER: 7+ projects, 500+ units across the greater Denver corridor and Front Range. Includes condos, mixed product, and adaptive reuse.', notes: 'This slide uses a two-column table layout showing Austin and Denver project data.' }},
+    { slideNumber: 10, slideTitle: 'Case Study: The George', slideType: 'content', fields: {
+      heading: 'Case Study: The George', subtitle: '2211 E.M. Franklin Avenue, East Austin', bullets: ['75% lead-to-appointment conversion rate', '15% appointment-to-contract conversion rate', 'Reduced buyer fallout below market average', 'Demonstrated the power of disciplined follow-up, education-first sales, and strategic pricing'], notes: 'The George is the standard MDS case study. Emphasizes process-driven results.' }},
+    { slideNumber: 11, slideTitle: 'Leadership Team', slideType: 'content', fields: {
+      heading: 'Leadership Team', subtitle: 'Experience You Can Build On', body: 'Ben Gearhart: Owner, MODUS Real Estate, GM Development, Exact Title, Capital Works Mortgage\nChuck Moore: Owner, MODUS Real Estate, GM Development, Exact Title, Capital Works Mortgage\nSkyler Moore: Owner & Employing Broker, MODUS Real Estate, Exact Title\nLawrence Pritchett: Managing Partner, Broker & Biz Development\nMadison Morris: Managing Partner, Marketing & Biz Development\nPhillip Chang: Managing Partner, Operations' }},
+    { slideNumber: 12, slideTitle: 'Execution Plan', slideType: 'section-nav', fields: {
+      heading: 'Execution Plan', body: 'Market Opportunity\nThe MODUS Advantage\nExecution Plan (highlighted)\nMarketing & Design\nNext Steps' }},
+    { slideNumber: 13, slideTitle: 'The MODUS Sales Process', slideType: 'content', fields: {
+      heading: `How We Will Sell ${pn}`, subtitle: 'A Data-Driven, Proactive Approach', bullets: [`Structured Lead Engagement: Every inquiry enters a multi-touch follow-up system designed to move prospects from interest to appointment.`, `Weekly On-Site Activation: Open houses, private tours, and on-site education focused on ownership value.`, `Rent vs Buy Education: Guiding renters through ownership comparisons, highlighting monthly payment parity and long-term equity.`, `Value-Proposition Selling: Positioning ${pn} as a complete lifestyle offering, differentiated from competing rentals and resale.`, `Pricing & Absorption Strategy: Real-time market feedback informs pricing adjustments, incentives, and release schedules.`, `Pipeline Management & Reporting: CRM-driven tracking ensures visibility into lead sources, buyer behavior, and conversion rates.`] }},
+    { slideNumber: 14, slideTitle: 'Execution Roadmap', slideType: 'content', fields: {
+      heading: `${pn} Execution Roadmap`, subtitle: 'A phased plan from launch through sustained sellout.', body: `Phase 1, Launch Preparation (Weeks 1-2): Final pricing and unit release strategy, website audit, sales team onboarding and CRM setup, pre-launch outreach to renters, partners, and buyer databases.\n\nPhase 2, Active Sales & Awareness (Weeks 3-4): 2x weekly on-site open houses, private appointment-based tours, value-proposition messaging across digital, email, and print, local flyering and business partnerships.\n\nPhase 3, Momentum & Optimization (Month 2): Incentivized purchase campaigns for existing owners and renters, targeted email and mailer campaigns, pricing, incentive, and messaging refinements, expanded lender and financing education.\n\nPhase 4, Sustained Sellout (Month 3+): Continued on-site activation and buyer follow-up, absorption pacing aligned with remaining inventory, weekly reporting and performance check-ins, final push campaigns to efficiently close remaining units.` }},
+    { slideNumber: 15, slideTitle: 'Marketing & Sales Strategy', slideType: 'content', fields: {
+      heading: 'Marketing & Sales Strategy', subtitle: 'Targeted Campaigns. Measurable Results.', body: `[Generate project-specific marketing channels and tactics for ${pn} based on the ${pkg} marketing package and selected channels. Include rent vs buy education, upselling existing owners, local outreach, digital campaigns, and community partnerships.]` }},
+    { slideNumber: 16, slideTitle: 'Buyer Experience', slideType: 'content', fields: {
+      heading: 'Buyer Experience', subtitle: 'A Seamless, High-Touch Buyer Journey', body: '1. Initial Awareness: Targeted digital campaigns, local outreach, and business partnerships.\n2. Lead Capture & Qualification: Optimized website forms, QR-driven campaigns, and CRM routing.\n3. Education & Nurture: Rent vs buy education, value-proposition messaging, and lender guidance.\n4. Tours & Open Houses: Weekly on-site events and private tours.\n5. Commitment & Contract: Guided decision-making, incentive alignment, and transparent communication.\n6. Contract to Close: Ongoing updates, inspections, walkthroughs, and coordination with title and mortgage partners.\n7. Post-Close Care: Continued support and communication to reinforce buyer satisfaction.' }},
+    { slideNumber: 17, slideTitle: 'We Know The Buyer', slideType: 'content', fields: {
+      heading: 'We Know The Buyer', subtitle: 'Knowing the buyer is our secret sauce, it\'s how we consistently deliver results that exceed expectations.', body: `[Generate buyer-specific strategy for ${pn}. Reference the selected buyer profiles and describe tailored strategies, proven expertise in the changing market, understanding buyer psychology, process and efficiency, and community trust.]` }},
+    { slideNumber: 18, slideTitle: 'Marketing & Design', slideType: 'section-nav', fields: {
+      heading: 'Marketing & Design', body: 'Market Opportunity\nThe MODUS Advantage\nExecution Plan\nMarketing & Design (highlighted)\nNext Steps' }},
+    { slideNumber: 19, slideTitle: 'In-House Marketing Capabilities', slideType: 'content', fields: {
+      heading: 'In-House Marketing Capabilities', subtitle: 'Where Design Meets Strategy', bullets: ['Brand Development & Identity: Elevating real estate projects with cohesive branding, from logos to full-scale marketing campaigns.', 'Digital & Print Collateral: Designing high-impact brochures, social media content, presentations, and large-format print materials.', 'Sales-Driven Marketing Strategy: Supporting lead generation and conversion with data-backed visuals and engaging campaign materials.', 'Luxury Real Estate Experience: Expertise in branding and marketing for high-end residential developments, ensuring premium market positioning.', 'Collaborative & Agile Design Approach: Seamlessly integrating feedback to deliver innovative, high-quality solutions that align with client goals.'] }},
+    { slideNumber: 20, slideTitle: 'Integration & Ecosystem', slideType: 'content', fields: {
+      heading: "Integration isn't just efficiency, it's the advantage that moves projects further, faster.", bullets: ['Title Services: With every closing, tap into revenue sharing opportunities with Exact Title.', 'Mortgage Incentives: Capitalize on additional revenue opportunities with Capital Works Mortgage.', 'Capital Investments: MODUS Collective $200M+ LP and GP capital raised and counting.', 'MODUS Referral Program: Innovative buyer database conversion.'] }},
+    { slideNumber: 21, slideTitle: 'Marketing Packages', slideType: 'content', fields: {
+      heading: 'Marketing Packages', subtitle: `Recommended: ${pkg.charAt(0).toUpperCase() + pkg.slice(1)}`, body: 'Base ($4,000): Essential digital presence, listing support, and basic collateral.\n\nBronze ($10,000): Enhanced digital marketing, professional photography, branded materials, and targeted social campaigns.\n\nSilver ($16,000): Full-service marketing including events, community outreach, video content, broker previews, and sustained digital campaigns.\n\nGold ($22,000): Premium comprehensive package with full branding, video production, influencer partnerships, launch events, and sustained multi-channel campaigns.' }},
+    { slideNumber: 22, slideTitle: 'Next Steps', slideType: 'section-nav', fields: {
+      heading: 'Next Steps', body: 'Market Opportunity\nThe MODUS Advantage\nExecution Plan\nMarketing & Design\nNext Steps (highlighted)' }},
+    { slideNumber: 23, slideTitle: 'Next Steps', slideType: 'content', fields: {
+      heading: 'Next Steps', bullets: ['Finalize Strategy & Scope: Align on marketing package, pricing strategy, and launch timeline.', 'Sales Team Assignment & Readiness: Assign dedicated agents, begin product training and market immersion.', 'Marketing Activation: Launch branding, website development, and pre-sale lead capture campaigns.', 'On-Site Launch Preparation: Establish sales office, signage, and community presence.', 'Performance Tracking & Transition to Phase 2: Weekly reporting cadence, KPI benchmarks, and strategy optimization.'] }},
+    { slideNumber: 24, slideTitle: 'Alignment & Priorities', slideType: 'content', fields: {
+      heading: `${pn} Alignment & Priorities`, body: `[Generate project-specific alignment priorities and mutual action items for ${dev} and MDS. Include timeline commitments, decision points, and success metrics.]` }},
+    { slideNumber: 25, slideTitle: 'Thank You', slideType: 'closing', fields: {
+      heading: 'Thank You', body: '512.920.5653\n2400 Webberville Road Austin Texas 78702\nMODUSdevelopmentservices.com', notes: 'Your Vision, Our Expertise' }}
+  ];
+}
+
+// ===== REVIEW PANEL =====
+function showReviewPanel(data, slides) {
+  const panel = document.getElementById('reviewPanel');
+  panel.classList.add('active');
+  generatedSlides = slides;
+
+  const container = document.getElementById('slideCards');
+  container.innerHTML = slides.map(slide => {
+    const fields = slide.fields || {};
+    const parts = [];
+
+    // Build editable fields from whatever the AI returned
+    if (fields.heading) {
+      parts.push(makeField(slide.slideNumber, 'heading', 'Heading', fields.heading, false));
+    }
+    if (fields.subtitle) {
+      parts.push(makeField(slide.slideNumber, 'subtitle', 'Subtitle', fields.subtitle, false));
+    }
+    if (fields.body) {
+      parts.push(makeField(slide.slideNumber, 'body', 'Body', fields.body, true));
+    }
+    if (fields.bullets && Array.isArray(fields.bullets)) {
+      parts.push(makeField(slide.slideNumber, 'bullets', 'Bullet Points', fields.bullets.join('\n'), true));
+    }
+    if (fields.notes) {
+      parts.push(makeField(slide.slideNumber, 'notes', 'Speaker Notes', fields.notes, true));
+    }
+
+    // If no fields were rendered, show a note
+    if (parts.length === 0) {
+      parts.push(`<div class="field-group"><p style="color:var(--text-light);font-size:13px;">Section navigation slide. No editable content.</p></div>`);
+    }
+
+    return `
+      <div class="slide-card">
+        <div class="slide-card-header">
+          <span class="slide-number">Slide ${slide.slideNumber}</span>
+          <span style="font-size:14px;font-weight:600;color:var(--black);">${slide.slideTitle}</span>
+        </div>
+        ${parts.join('')}
+      </div>`;
+  }).join('');
+}
+
+function makeField(slideNum, key, label, value, isTextarea) {
+  // Escape HTML entities in value
+  const escaped = String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  if (isTextarea) {
+    const rows = Math.max(3, Math.min(8, (value || '').split('\n').length + 1));
+    return `<div class="field-group"><label>${label}</label><textarea data-slide="${slideNum}" data-key="${key}" rows="${rows}">${escaped}</textarea></div>`;
+  }
+  return `<div class="field-group"><label>${label}</label><input type="text" data-slide="${slideNum}" data-key="${key}" value="${escaped}"></div>`;
+}
+
+function collectSlideEdits() {
+  if (!generatedSlides) return [];
+  const edited = JSON.parse(JSON.stringify(generatedSlides));
+
+  edited.forEach(slide => {
+    const fields = slide.fields || {};
+    Object.keys(fields).forEach(key => {
+      if (key === 'bullets') {
+        const el = document.querySelector(`[data-slide="${slide.slideNumber}"][data-key="bullets"]`);
+        if (el) fields.bullets = el.value.split('\n').filter(b => b.trim());
+      } else {
+        const el = document.querySelector(`[data-slide="${slide.slideNumber}"][data-key="${key}"]`);
+        if (el) fields[key] = el.value;
+      }
+    });
+  });
+
+  return edited;
+}
+
+function backToForm() {
+  document.getElementById('reviewPanel').classList.remove('active');
+  showSection(11);
+}
+
+function regenerateDeck() {
+  if (confirm('Regenerate all slide content? Your edits will be lost.')) {
+    document.getElementById('reviewPanel').classList.remove('active');
+    generateDeck();
+  }
+}
+
+// ===== PPTX GENERATION ENGINE (Layer 3 - PptxGenJS) =====
+
+// ---------- DECK COLOR THEMES ----------
+const DECK_THEMES = {
+  navy: {
+    name: 'Navy & Gold (RhÃ´ne)',
+    primary: '1B2A4A',      // deep navy
+    secondary: 'C5A55A',    // warm gold accent
+    background: '1B2A4A',
+    sectionBg: '0F1D33',    // darker navy for section navs
+    light: 'F7F3EB',        // warm cream
+    white: 'FFFFFF',
+    text: 'FFFFFF',
+    textDark: '1B2A4A',
+    textMid: '4A5568',
+    accent: 'C5A55A',
+    accentBar: 'C5A55A',
+  },
+  black: {
+    name: 'Black & White (MODUS)',
+    primary: '000000',
+    secondary: 'A7A5A5',
+    background: '000000',
+    sectionBg: '1A1A1A',
+    light: 'F5F5F4',
+    white: 'FFFFFF',
+    text: 'FFFFFF',
+    textDark: '000000',
+    textMid: '5E5F5E',
+    accent: 'A7A5A5',
+    accentBar: '000000',
+  },
+  slate: {
+    name: 'Slate & Teal (Modern)',
+    primary: '2D3748',
+    secondary: '38B2AC',
+    background: '2D3748',
+    sectionBg: '1A202C',
+    light: 'F7FAFC',
+    white: 'FFFFFF',
+    text: 'FFFFFF',
+    textDark: '2D3748',
+    textMid: '4A5568',
+    accent: '38B2AC',
+    accentBar: '38B2AC',
+  }
+};
+
+function getSelectedTheme() {
+  // Default to navy; could be extended with a theme picker later
+  return DECK_THEMES.navy;
+}
+
+// ---------- PPTX HELPERS ----------
+function addAccentBar(slide, theme, opts = {}) {
+  slide.addShape('rect', {
+    x: opts.x || 0.5,
+    y: opts.y || 1.15,
+    w: opts.w || 0.6,
+    h: opts.h || 0.04,
+    fill: { color: theme.accentBar }
+  });
+}
+
+function addSlideNumber(slide, num, theme, onDark) {
+  slide.addText(String(num), {
+    x: 9.1, y: 6.85, w: 0.6, h: 0.3,
+    fontSize: 9, fontFace: 'Arial',
+    color: onDark ? '8899AA' : theme.textMid,
+    align: 'right'
+  });
+}
+
+function addFooterBrand(slide, theme, onDark) {
+  slide.addText('MODUS DEVELOPMENT SERVICES', {
+    x: 0.5, y: 6.85, w: 3, h: 0.3,
+    fontSize: 7, fontFace: 'Arial', bold: true,
+    color: onDark ? '8899AA' : theme.textMid,
+    charSpacing: 2
+  });
+}
+
+// ---------- SLIDE BUILDER FUNCTIONS ----------
+
+function buildTitleSlide(pptx, slide, data, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.background };
+  // Gold accent line
+  s.addShape('rect', { x: 0.5, y: 2.6, w: 1.2, h: 0.04, fill: { color: theme.accent } });
+  // Project name
+  s.addText(slide.fields.heading || data.projectName || '[PROJECT NAME]', {
+    x: 0.5, y: 2.8, w: 9, h: 1.2,
+    fontSize: 36, fontFace: 'Arial', bold: true,
+    color: theme.white, valign: 'top'
+  });
+  // Subtitle
+  s.addText(slide.fields.subtitle || 'New Development Sales & Marketing Proposal', {
+    x: 0.5, y: 4.0, w: 7, h: 0.6,
+    fontSize: 14, fontFace: 'Arial',
+    color: theme.accent
+  });
+  // Developer co-brand
+  if (data.developerName) {
+    s.addText(`Prepared for ${data.developerName}`, {
+      x: 0.5, y: 4.7, w: 5, h: 0.4,
+      fontSize: 11, fontFace: 'Arial', italic: true,
+      color: '8899AA'
+    });
+  }
+  // Bottom brand line
+  s.addText('MDS  |  MODUS DEVELOPMENT SERVICES', {
+    x: 0.5, y: 6.5, w: 5, h: 0.3,
+    fontSize: 8, fontFace: 'Arial', bold: true,
+    color: theme.accent, charSpacing: 3
+  });
+  return s;
+}
+
+function buildTOCSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || 'Table of Contents', {
+    x: 0.5, y: 0.5, w: 9, h: 0.7,
+    fontSize: 28, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.15 });
+  const sections = (slide.fields.bullets || [
+    'Market Opportunity',
+    'The MODUS Advantage',
+    'Execution Plan',
+    'Marketing & Design',
+    'Next Steps'
+  ]);
+  sections.forEach((item, i) => {
+    const yPos = 1.6 + i * 0.75;
+    // Number circle
+    s.addShape('ellipse', {
+      x: 0.6, y: yPos, w: 0.4, h: 0.4,
+      fill: { color: theme.primary }
+    });
+    s.addText(String(i + 1), {
+      x: 0.6, y: yPos, w: 0.4, h: 0.4,
+      fontSize: 14, fontFace: 'Arial', bold: true,
+      color: theme.white, align: 'center', valign: 'middle'
+    });
+    s.addText(item, {
+      x: 1.2, y: yPos, w: 7, h: 0.4,
+      fontSize: 16, fontFace: 'Arial',
+      color: theme.textDark, valign: 'middle'
+    });
+  });
+  addSlideNumber(s, 2, theme, false);
+  return s;
+}
+
+function buildSectionNavSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.sectionBg };
+  // Section title
+  s.addText((slide.fields.heading || '').toUpperCase(), {
+    x: 0.8, y: 2.5, w: 8.5, h: 1.2,
+    fontSize: 32, fontFace: 'Arial', bold: true,
+    color: theme.white, charSpacing: 2
+  });
+  // Accent bar beneath
+  s.addShape('rect', { x: 0.8, y: 3.7, w: 1.0, h: 0.05, fill: { color: theme.accent } });
+  // Subtitle
+  if (slide.fields.subtitle) {
+    s.addText(slide.fields.subtitle, {
+      x: 0.8, y: 3.9, w: 7, h: 0.5,
+      fontSize: 13, fontFace: 'Arial', italic: true,
+      color: '8899AA'
+    });
+  }
+  addSlideNumber(s, slide.slideNumber, theme, true);
+  return s;
+}
+
+function buildContentSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  // Heading
+  s.addText(slide.fields.heading || '', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  let yPos = 1.3;
+
+  // Body text
+  if (slide.fields.body) {
+    s.addText(slide.fields.body, {
+      x: 0.5, y: yPos, w: 9, h: 1.5,
+      fontSize: 12, fontFace: 'Arial',
+      color: theme.textMid, lineSpacingMultiple: 1.3,
+      valign: 'top', shrinkText: true
+    });
+    yPos += 1.6;
+  }
+
+  // Bullets
+  if (slide.fields.bullets && slide.fields.bullets.length) {
+    const bulletText = slide.fields.bullets.map(b => ({
+      text: b, options: {
+        fontSize: 12, fontFace: 'Arial', color: theme.textDark,
+        bullet: { type: 'bullet', color: theme.accent },
+        paraSpaceBefore: 4, paraSpaceAfter: 4,
+        lineSpacingMultiple: 1.2
+      }
+    }));
+    s.addText(bulletText, {
+      x: 0.7, y: yPos, w: 8.5, h: 4.8 - yPos,
+      valign: 'top'
+    });
+  }
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+function buildDataSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || '', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  // For data slides, use card-style layout if there are bullets
+  if (slide.fields.bullets && slide.fields.bullets.length) {
+    const items = slide.fields.bullets;
+    const cols = Math.min(items.length, 4);
+    const cardW = (8.5 / cols) - 0.15;
+    items.forEach((item, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const xPos = 0.5 + col * (cardW + 0.15);
+      const yPos = 1.4 + row * 1.6;
+      // Card background
+      s.addShape('roundedRect', {
+        x: xPos, y: yPos, w: cardW, h: 1.4,
+        fill: { color: theme.white },
+        rectRadius: 0.08,
+        shadow: { type: 'outer', blur: 6, opacity: 0.12, offset: 2, color: '000000' }
+      });
+      s.addText(item, {
+        x: xPos + 0.15, y: yPos + 0.15, w: cardW - 0.3, h: 1.1,
+        fontSize: 11, fontFace: 'Arial',
+        color: theme.textDark, valign: 'top',
+        lineSpacingMultiple: 1.2, shrinkText: true
+      });
+    });
+  }
+
+  // Body text below cards
+  if (slide.fields.body) {
+    s.addText(slide.fields.body, {
+      x: 0.5, y: 5.3, w: 9, h: 1.2,
+      fontSize: 11, fontFace: 'Arial',
+      color: theme.textMid, valign: 'top',
+      lineSpacingMultiple: 1.2, shrinkText: true
+    });
+  }
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+function buildClosingSlide(pptx, slide, data, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.background };
+  s.addShape('rect', { x: 3.5, y: 2.3, w: 3, h: 0.04, fill: { color: theme.accent } });
+  s.addText(slide.fields.heading || 'Thank You', {
+    x: 1, y: 2.5, w: 8, h: 1.0,
+    fontSize: 36, fontFace: 'Arial', bold: true,
+    color: theme.white, align: 'center'
+  });
+  // Contact info
+  const contactLines = [];
+  if (data.projectLead) contactLines.push(data.projectLead);
+  contactLines.push('lawrence@modusrealestate.com');
+  contactLines.push('modusrealestate.com');
+  if (slide.fields.body) contactLines.push('', slide.fields.body);
+
+  s.addText(contactLines.join('\n'), {
+    x: 2, y: 3.8, w: 6, h: 1.8,
+    fontSize: 13, fontFace: 'Arial',
+    color: '8899AA', align: 'center',
+    lineSpacingMultiple: 1.5
+  });
+  // Bottom brand
+  s.addText('MDS  |  MODUS DEVELOPMENT SERVICES', {
+    x: 2, y: 6.3, w: 6, h: 0.3,
+    fontSize: 8, fontFace: 'Arial', bold: true,
+    color: theme.accent, align: 'center', charSpacing: 3
+  });
+  return s;
+}
+
+// ---------- FOUR PILLARS LAYOUT (Slide 8) ----------
+function buildPillarsSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.background };
+  s.addText(slide.fields.heading || 'Why Developers Trust Us', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 24, fontFace: 'Arial', bold: true,
+    color: theme.white
+  });
+  s.addShape('rect', { x: 0.5, y: 1.0, w: 0.8, h: 0.04, fill: { color: theme.accent } });
+
+  const pillars = slide.fields.bullets || [
+    'Marketing & Sales Strategy',
+    'New Development Expertise',
+    'Buyer Experience',
+    'Local Prowess'
+  ];
+  const pillarW = 2.05;
+  pillars.forEach((pillar, i) => {
+    const xPos = 0.5 + i * (pillarW + 0.15);
+    // Pillar card
+    s.addShape('roundedRect', {
+      x: xPos, y: 1.5, w: pillarW, h: 4.5,
+      fill: { color: '243556' },
+      rectRadius: 0.08
+    });
+    // Number
+    s.addShape('ellipse', {
+      x: xPos + 0.7, y: 1.8, w: 0.6, h: 0.6,
+      fill: { color: theme.accent }
+    });
+    s.addText(String(i + 1), {
+      x: xPos + 0.7, y: 1.8, w: 0.6, h: 0.6,
+      fontSize: 18, fontFace: 'Arial', bold: true,
+      color: theme.primary, align: 'center', valign: 'middle'
+    });
+    // Pillar name
+    s.addText(pillar, {
+      x: xPos + 0.15, y: 2.6, w: pillarW - 0.3, h: 0.6,
+      fontSize: 13, fontFace: 'Arial', bold: true,
+      color: theme.white, align: 'center', valign: 'middle'
+    });
+  });
+
+  if (slide.fields.body) {
+    s.addText(slide.fields.body, {
+      x: 0.5, y: 6.2, w: 9, h: 0.5,
+      fontSize: 10, fontFace: 'Arial', italic: true,
+      color: '8899AA', shrinkText: true
+    });
+  }
+
+  addSlideNumber(s, slide.slideNumber, theme, true);
+  return s;
+}
+
+// ---------- CASE STUDY (Slide 10) ----------
+function buildCaseStudySlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || 'Case Study: The George', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  // Metrics cards row
+  const metrics = [
+    { label: 'Lead-to-Appointment', value: '75%' },
+    { label: 'Appointment-to-Contract', value: '15%' },
+    { label: 'Buyer Fallout', value: 'Below Avg' }
+  ];
+  metrics.forEach((m, i) => {
+    const xPos = 0.5 + i * 3.05;
+    s.addShape('roundedRect', {
+      x: xPos, y: 1.4, w: 2.8, h: 1.2,
+      fill: { color: theme.primary },
+      rectRadius: 0.08
+    });
+    s.addText(m.value, {
+      x: xPos, y: 1.45, w: 2.8, h: 0.65,
+      fontSize: 28, fontFace: 'Arial', bold: true,
+      color: theme.accent, align: 'center', valign: 'bottom'
+    });
+    s.addText(m.label, {
+      x: xPos, y: 2.15, w: 2.8, h: 0.35,
+      fontSize: 10, fontFace: 'Arial',
+      color: theme.white, align: 'center', valign: 'top'
+    });
+  });
+
+  // Body text
+  if (slide.fields.body) {
+    s.addText(slide.fields.body, {
+      x: 0.5, y: 3.0, w: 9, h: 2.0,
+      fontSize: 12, fontFace: 'Arial',
+      color: theme.textMid, valign: 'top',
+      lineSpacingMultiple: 1.3, shrinkText: true
+    });
+  }
+
+  // Bullets
+  if (slide.fields.bullets && slide.fields.bullets.length) {
+    const bulletText = slide.fields.bullets.map(b => ({
+      text: b, options: {
+        fontSize: 11, fontFace: 'Arial', color: theme.textDark,
+        bullet: { type: 'bullet', color: theme.accent },
+        paraSpaceBefore: 3, paraSpaceAfter: 3
+      }
+    }));
+    s.addText(bulletText, {
+      x: 0.7, y: 5.0, w: 8.5, h: 1.5,
+      valign: 'top'
+    });
+  }
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+// ---------- LEADERSHIP TEAM (Slide 11) ----------
+function buildTeamSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || 'Leadership Team', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  // Team members from bullets or defaults
+  const members = slide.fields.bullets || [
+    'Ben Gearhart, Owner & GM',
+    'Chuck Moore, Owner & GM',
+    'Skyler Moore, Owner & Employing Broker',
+    'Lawrence Pritchett, Managing Partner',
+    'Madison Morris, Managing Partner',
+    'Phillip Chang, Managing Partner'
+  ];
+
+  const cols = 3;
+  members.forEach((member, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const xPos = 0.5 + col * 3.1;
+    const yPos = 1.4 + row * 2.4;
+    // Placeholder circle for photo
+    s.addShape('ellipse', {
+      x: xPos + 0.8, y: yPos, w: 1.0, h: 1.0,
+      fill: { color: theme.primary }
+    });
+    // Initials
+    const initials = member.split(/[,\s]+/).filter(w => w.length > 1).slice(0, 2).map(w => w[0]).join('');
+    s.addText(initials.toUpperCase(), {
+      x: xPos + 0.8, y: yPos, w: 1.0, h: 1.0,
+      fontSize: 18, fontFace: 'Arial', bold: true,
+      color: theme.white, align: 'center', valign: 'middle'
+    });
+    // Name & title
+    s.addText(member, {
+      x: xPos, y: yPos + 1.1, w: 2.6, h: 0.8,
+      fontSize: 10, fontFace: 'Arial',
+      color: theme.textDark, align: 'center', valign: 'top',
+      lineSpacingMultiple: 1.2, shrinkText: true
+    });
+  });
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+// ---------- EXECUTION ROADMAP (Slide 14) ----------
+function buildRoadmapSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || 'Execution Roadmap', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  const phases = slide.fields.bullets || [
+    'Phase 1: Launch Preparation (Weeks 1-2)',
+    'Phase 2: Active Sales & Awareness (Weeks 3-4)',
+    'Phase 3: Momentum & Optimization (Month 2)',
+    'Phase 4: Sustained Sellout (Month 3+)'
+  ];
+
+  // Horizontal timeline
+  // Timeline bar
+  s.addShape('rect', { x: 0.8, y: 2.2, w: 8.4, h: 0.06, fill: { color: theme.accent } });
+
+  phases.forEach((phase, i) => {
+    const xPos = 0.8 + i * 2.25;
+    // Node circle
+    s.addShape('ellipse', {
+      x: xPos + 0.75, y: 1.95, w: 0.55, h: 0.55,
+      fill: { color: theme.primary }
+    });
+    s.addText(String(i + 1), {
+      x: xPos + 0.75, y: 1.95, w: 0.55, h: 0.55,
+      fontSize: 16, fontFace: 'Arial', bold: true,
+      color: theme.white, align: 'center', valign: 'middle'
+    });
+    // Phase card below
+    s.addShape('roundedRect', {
+      x: xPos, y: 2.8, w: 2.1, h: 2.6,
+      fill: { color: theme.white },
+      rectRadius: 0.06,
+      shadow: { type: 'outer', blur: 4, opacity: 0.1, offset: 2, color: '000000' }
+    });
+    s.addText(phase, {
+      x: xPos + 0.1, y: 2.9, w: 1.9, h: 2.4,
+      fontSize: 10, fontFace: 'Arial',
+      color: theme.textDark, valign: 'top',
+      lineSpacingMultiple: 1.3, shrinkText: true
+    });
+  });
+
+  if (slide.fields.body) {
+    s.addText(slide.fields.body, {
+      x: 0.5, y: 5.7, w: 9, h: 0.8,
+      fontSize: 10, fontFace: 'Arial',
+      color: theme.textMid, shrinkText: true
+    });
+  }
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+// ---------- BUYER JOURNEY (Slide 16) ----------
+function buildBuyerJourneySlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.background };
+  s.addText(slide.fields.heading || 'Buyer Experience', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.white
+  });
+  s.addShape('rect', { x: 0.5, y: 1.0, w: 0.8, h: 0.04, fill: { color: theme.accent } });
+
+  const stages = slide.fields.bullets || [
+    '1. Initial Awareness',
+    '2. Lead Capture & Qualification',
+    '3. Education & Nurture',
+    '4. Tours & Open Houses',
+    '5. Commitment & Contract',
+    '6. Contract to Close',
+    '7. Post-Close Care'
+  ];
+
+  // Vertical step layout
+  stages.forEach((stage, i) => {
+    const yPos = 1.3 + i * 0.72;
+    // Step indicator
+    s.addShape('roundedRect', {
+      x: 0.5, y: yPos, w: 0.4, h: 0.4,
+      fill: { color: theme.accent },
+      rectRadius: 0.04
+    });
+    s.addText(String(i + 1), {
+      x: 0.5, y: yPos, w: 0.4, h: 0.4,
+      fontSize: 12, fontFace: 'Arial', bold: true,
+      color: theme.primary, align: 'center', valign: 'middle'
+    });
+    // Connector line
+    if (i < stages.length - 1) {
+      s.addShape('rect', {
+        x: 0.68, y: yPos + 0.4, w: 0.04, h: 0.32,
+        fill: { color: '3A5070' }
+      });
+    }
+    // Stage label
+    const cleanLabel = stage.replace(/^\d+\.\s*/, '');
+    s.addText(cleanLabel, {
+      x: 1.1, y: yPos, w: 8, h: 0.4,
+      fontSize: 13, fontFace: 'Arial',
+      color: theme.white, valign: 'middle'
+    });
+  });
+
+  addSlideNumber(s, slide.slideNumber, theme, true);
+  return s;
+}
+
+// ---------- MARKETING PACKAGES (Slide 21) ----------
+function buildPackagesSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || 'Marketing Packages', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  const tiers = [
+    { name: 'Base', price: '$4,000', color: theme.textMid },
+    { name: 'Bronze', price: '$10,000', color: 'CD7F32' },
+    { name: 'Silver', price: '$16,000', color: '808080' },
+    { name: 'Gold', price: '$22,000', color: theme.accent }
+  ];
+
+  tiers.forEach((tier, i) => {
+    const xPos = 0.5 + i * 2.35;
+    // Card
+    s.addShape('roundedRect', {
+      x: xPos, y: 1.4, w: 2.15, h: 4.8,
+      fill: { color: theme.white },
+      rectRadius: 0.08,
+      shadow: { type: 'outer', blur: 6, opacity: 0.12, offset: 2, color: '000000' }
+    });
+    // Header stripe
+    s.addShape('rect', {
+      x: xPos, y: 1.4, w: 2.15, h: 0.08,
+      fill: { color: tier.color }
+    });
+    // Tier name
+    s.addText(tier.name, {
+      x: xPos, y: 1.6, w: 2.15, h: 0.5,
+      fontSize: 16, fontFace: 'Arial', bold: true,
+      color: theme.textDark, align: 'center'
+    });
+    // Price
+    s.addText(tier.price, {
+      x: xPos, y: 2.1, w: 2.15, h: 0.4,
+      fontSize: 20, fontFace: 'Arial', bold: true,
+      color: tier.color, align: 'center'
+    });
+    // Description from bullets
+    const desc = (slide.fields.bullets && slide.fields.bullets[i]) || '';
+    s.addText(desc, {
+      x: xPos + 0.15, y: 2.7, w: 1.85, h: 3.3,
+      fontSize: 9, fontFace: 'Arial',
+      color: theme.textMid, valign: 'top',
+      lineSpacingMultiple: 1.3, shrinkText: true
+    });
+  });
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+// ---------- NEXT STEPS FUNNEL (Slide 23) ----------
+function buildNextStepsSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.background };
+  s.addText(slide.fields.heading || 'Next Steps', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 24, fontFace: 'Arial', bold: true,
+    color: theme.white
+  });
+  s.addShape('rect', { x: 0.5, y: 1.0, w: 0.8, h: 0.04, fill: { color: theme.accent } });
+
+  const steps = slide.fields.bullets || [
+    'Align on proposal terms and commission structure',
+    'Finalize branding direction and marketing package',
+    'Execute listing agreement',
+    'Begin pre-launch marketing campaign',
+    'Launch active sales'
+  ];
+
+  steps.forEach((step, i) => {
+    const yPos = 1.4 + i * 1.0;
+    const indent = i * 0.15;
+    const barW = 8.5 - indent * 2;
+    // Funnel bar
+    s.addShape('roundedRect', {
+      x: 0.5 + indent, y: yPos, w: barW, h: 0.7,
+      fill: { color: '243556' },
+      rectRadius: 0.06
+    });
+    // Step number
+    s.addText(String(i + 1), {
+      x: 0.7 + indent, y: yPos, w: 0.5, h: 0.7,
+      fontSize: 16, fontFace: 'Arial', bold: true,
+      color: theme.accent, valign: 'middle'
+    });
+    // Step text
+    s.addText(step, {
+      x: 1.3 + indent, y: yPos, w: barW - 1.2, h: 0.7,
+      fontSize: 12, fontFace: 'Arial',
+      color: theme.white, valign: 'middle'
+    });
+  });
+
+  addSlideNumber(s, slide.slideNumber, theme, true);
+  return s;
+}
+
+// ---------- ECOSYSTEM / INTEGRATION (Slide 20) ----------
+function buildEcosystemSlide(pptx, slide, theme) {
+  const s = pptx.addSlide();
+  s.background = { fill: theme.light };
+  s.addText(slide.fields.heading || 'Integration & Ecosystem', {
+    x: 0.5, y: 0.4, w: 9, h: 0.6,
+    fontSize: 22, fontFace: 'Arial', bold: true,
+    color: theme.textDark
+  });
+  addAccentBar(s, theme, { y: 1.0 });
+
+  const services = slide.fields.bullets || [
+    'Capital Works Mortgage: Revenue sharing on financing',
+    'Exact Title: Revenue sharing on title services',
+    'MODUS Collective: $200M+ LP and GP capital raised',
+    'MDS Referral Program: Innovative buyer database conversion'
+  ];
+
+  services.forEach((svc, i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const xPos = 0.5 + col * 4.6;
+    const yPos = 1.4 + row * 2.4;
+    // Card
+    s.addShape('roundedRect', {
+      x: xPos, y: yPos, w: 4.3, h: 2.0,
+      fill: { color: theme.white },
+      rectRadius: 0.08,
+      shadow: { type: 'outer', blur: 4, opacity: 0.1, offset: 2, color: '000000' }
+    });
+    // Accent top bar
+    s.addShape('rect', {
+      x: xPos, y: yPos, w: 4.3, h: 0.06,
+      fill: { color: theme.accent }
+    });
+    s.addText(svc, {
+      x: xPos + 0.2, y: yPos + 0.2, w: 3.9, h: 1.6,
+      fontSize: 12, fontFace: 'Arial',
+      color: theme.textDark, valign: 'top',
+      lineSpacingMultiple: 1.3, shrinkText: true
+    });
+  });
+
+  addFooterBrand(s, theme, false);
+  addSlideNumber(s, slide.slideNumber, theme, false);
+  return s;
+}
+
+// ---------- MAIN PPTX BUILDER ----------
+function downloadPPTX() {
+  const slides = collectSlideEdits();
+  if (!slides.length) {
+    alert('No slide content to export. Please generate the deck first.');
+    return;
+  }
+
+  const data = collectFormData();
+  const theme = getSelectedTheme();
+
+  // Create presentation
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5
+  pptx.author = 'MDS Pitch Deck Generator';
+  pptx.company = 'MODUS Development Services';
+  pptx.subject = data.projectName || 'MDS Pitch Deck';
+  pptx.title = `${data.projectName || 'Project'} - MDS Proposal`;
+
+  // Map each slide to the appropriate builder
+  slides.forEach(slide => {
+    const num = slide.slideNumber;
+    const type = (slide.slideType || '').toLowerCase();
+
+    // Route to specialized builders by slide number or type
+    switch (num) {
+      case 1: // Title
+        buildTitleSlide(pptx, slide, data, theme);
+        break;
+      case 2: // TOC
+        buildTOCSlide(pptx, slide, theme);
+        break;
+      case 4:  // Section Nav: Market Opportunity
+      case 7:  // Section Nav: The MODUS Advantage
+      case 12: // Section Nav: Execution Plan
+      case 18: // Section Nav: Marketing & Design
+      case 22: // Section Nav: Next Steps
+        buildSectionNavSlide(pptx, slide, theme);
+        break;
+      case 8: // Four Pillars
+        buildPillarsSlide(pptx, slide, theme);
+        break;
+      case 10: // Case Study: The George
+        buildCaseStudySlide(pptx, slide, theme);
+        break;
+      case 11: // Leadership Team
+        buildTeamSlide(pptx, slide, theme);
+        break;
+      case 14: // Execution Roadmap
+        buildRoadmapSlide(pptx, slide, theme);
+        break;
+      case 16: // Buyer Experience Journey
+        buildBuyerJourneySlide(pptx, slide, theme);
+        break;
+      case 20: // Ecosystem
+        buildEcosystemSlide(pptx, slide, theme);
+        break;
+      case 21: // Marketing Packages
+        buildPackagesSlide(pptx, slide, theme);
+        break;
+      case 23: // Next Steps
+        buildNextStepsSlide(pptx, slide, theme);
+        break;
+      case 25: // Closing / Thank You
+        buildClosingSlide(pptx, slide, data, theme);
+        break;
+      default:
+        // All other content and data slides
+        if (type === 'data') {
+          buildDataSlide(pptx, slide, theme);
+        } else {
+          buildContentSlide(pptx, slide, theme);
+        }
+        break;
+    }
+  });
+
+  // Generate filename
+  const projectSlug = (data.projectName || 'Project').replace(/[^a-zA-Z0-9]+/g, '-').substring(0, 40);
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const filename = `${projectSlug}_MDS-Proposal_${dateStr}`;
+
+  pptx.writeFile({ fileName: filename })
+    .then(() => {
+      console.log('PPTX generated successfully:', filename);
+    })
+    .catch(err => {
+      console.error('PPTX generation error:', err);
+      alert('Error generating PPTX file. Please check the console for details.');
+    });
+}
+
+// ===== INIT ON LOAD =====
+document.addEventListener('DOMContentLoaded', init);
+
+// Update progress on any input
+document.addEventListener('input', debounce(updateProgress, 500));
+document.addEventListener('change', updateProgress);
+</script>
+
+</body>
+</html>
